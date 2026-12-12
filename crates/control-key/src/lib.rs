@@ -15,8 +15,8 @@ pub fn use_settings_dir(dir: PathBuf) -> Result<(), String> {
 }
 
 /// The app's settings folder (preferences, logs, token files): macOS
-/// `~/Library/Application Support/WordCraft`, Windows `%APPDATA%\WordCraft`, otherwise
-/// `$XDG_CONFIG_HOME/wordcraft` or `~/.config/wordcraft`.
+/// `~/Library/Application Support/ZankaDocs`, Windows `%APPDATA%\ZankaDocs`, otherwise
+/// `$XDG_CONFIG_HOME/wordcraft` or `~/.config/zankadocs`.
 /// A folder chosen by the app through [`use_settings_dir`] wins: it is a launch decision, not
 /// an environment variable a child or a wrapper might have inherited. `WORDCRAFT_PROFILE_DIR`
 /// overrides the entire folder for isolated runs otherwise.
@@ -42,11 +42,11 @@ fn platform_settings_dir() -> Option<PathBuf> {
 
 fn platform_settings_dir_for(mut env: impl FnMut(&str) -> Option<std::ffi::OsString>) -> Option<PathBuf> {
     if cfg!(target_os = "macos") {
-        env("HOME").map(|h| PathBuf::from(h).join("Library/Application Support/WordCraft"))
+        env("HOME").map(|h| PathBuf::from(h).join("Library/Application Support/ZankaDocs"))
     } else if cfg!(windows) {
-        env("APPDATA").map(|a| PathBuf::from(a).join("WordCraft"))
+        env("APPDATA").map(|a| PathBuf::from(a).join("ZankaDocs"))
     } else {
-        env("XDG_CONFIG_HOME").map(PathBuf::from).or_else(|| env("HOME").map(|h| PathBuf::from(h).join(".config"))).map(|c| c.join("wordcraft"))
+        env("XDG_CONFIG_HOME").map(PathBuf::from).or_else(|| env("HOME").map(|h| PathBuf::from(h).join(".config"))).map(|c| c.join("zankadocs"))
     }
 }
 

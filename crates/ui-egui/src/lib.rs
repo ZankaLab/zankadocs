@@ -1,22 +1,26 @@
-//! WordCraft's egui front end: a Word-style window (title bar with Quick Access Toolbar, ribbon,
+//! ZankaDocs's egui front end: a Word-style window (title bar with Quick Access Toolbar, ribbon,
 //! rulers, page canvas, panes, status bar, Backstage, dialogs) over `wordcraft-engine`.
 //!
 //! The UI is thin: it reads `Session` state and acts through [`WordApp::run`] (command ids), so
 //! the menus, ribbon, shortcuts, control channel and MCP all reach the same behaviour.
 #![deny(clippy::unwrap_used, clippy::expect_used, clippy::panic, clippy::unimplemented, clippy::todo, clippy::unreachable)]
 
-/// WordCraft as craft-update knows it, with its 128 px icon and accent colour: the update
+/// ZankaDocs as craft-update knows it, with its 128 px icon and accent colour: the update
 /// prompt shows both, and an AppImage's menu entry gets the icon.
 #[cfg(not(target_arch = "wasm32"))]
 pub const UPDATE_APP: craft::update::app::App = craft::update::app::App {
     icon_png: Some(include_bytes!("../../../assets/app-icon/hicolor/128x128/apps/ai.storyteller.wordcraft.png")),
     accent: Some([0x3f, 0x5f, 0xe0]),
+    id: "zankadocs",
+    name: "ZankaDocs",
+    repo: "ZankaLab/zankadocs",
+    developer: "ZankaStudios",
     ..craft::update::suite::WORDCRAFT
 };
 
-/// WordCraft as the host and the theme pins know it. [`UPDATE_APP`] stays beside it: the updater
+/// ZankaDocs as the host and the theme pins know it. [`UPDATE_APP`] stays beside it: the updater
 /// takes that type, which carries the icon and accent this one has no place for.
-pub const APP: craft::host::AppInfo = craft::host::AppInfo { id: "wordcraft", name: "WordCraft", version: env!("CARGO_PKG_VERSION") };
+pub const APP: craft::host::AppInfo = craft::host::AppInfo { id: "wordcraft", name: "ZankaDocs", version: env!("CARGO_PKG_VERSION") };
 
 /// An English UI string in the current interface language ([`i18n::t`]).
 #[macro_export]

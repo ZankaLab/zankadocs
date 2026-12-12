@@ -48,7 +48,7 @@ impl Drop for Folder {
 fn config(dir: &Folder, allowed: fn(bool) -> bool) -> LiveConfig {
     let mut cfg = LiveConfig::new(dir.sub("settings"));
     cfg.allowed = allowed;
-    cfg.default_folder = Some(dir.0.join("Agents").join("WordCraft"));
+    cfg.default_folder = Some(dir.0.join("Agents").join("ZankaDocs"));
     cfg.when_closed = Some(WhenAppClosed::Error);
     cfg
 }

@@ -225,7 +225,8 @@ impl Default for Prefs {
             pane_places: Default::default(),
             pane_order: Vec::new(),
             nav_collapsed: Default::default(),
-            show_discord: true,
+            // ZankaDocs is a fork: the title bar shows no ArtCraft Discord button.
+            show_discord: false,
             author: None,
             language: i18n::AUTO.into(),
             editing: wordcraft_engine::Prefs::default(),

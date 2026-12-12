@@ -1079,7 +1079,6 @@ fn discord_icons_distinguish_title_bar_pill_and_ribbon_accent() {
 
         let env = craft::ui::runtime::env::Env::of_root(&h.ctx);
         let on_strong = to_color32(env.tokens.color.text.on_strong);
-        let accent_solid = to_color32(env.tokens.color.accent.solid);
 
         let mut shapes = Vec::new();
         collect_shapes(&h.output().shapes, &mut shapes);
@@ -1098,22 +1097,12 @@ fn discord_icons_distinguish_title_bar_pill_and_ribbon_accent() {
         });
         assert!(title_bar_icon_on_strong, "{theme}: Title-bar Discord icon inside {title_bar_rect:?} must paint in text.on_strong ({on_strong:?})");
 
-        // 2. Ribbon Help › Community Discord button uses discord icon with class="accent".
-        let ribbon_node = h
-            .query_all_by_role(Role::Button)
-            .find(|n| n.accesskit_node().label().is_some_and(|l| l.contains("Discord")) && n.rect() != title_bar_rect)
-            .expect("Ribbon Community Discord button");
-        let ribbon_rect = ribbon_node.rect();
-        assert!(ribbon_rect.is_positive(), "{theme}: Ribbon Community Discord button must be laid out");
-
-        let ribbon_icon_accent = shapes.iter().any(|s| match s {
-            egui::Shape::Mesh(mesh) => {
-                let bounds = mesh.calc_bounds();
-                ribbon_rect.expand(1.5).contains_rect(bounds) && !mesh.vertices.is_empty() && mesh.vertices.iter().all(|v| v.color == accent_solid)
-            }
-            _ => false,
-        });
-        assert!(ribbon_icon_accent, "{theme}: Ribbon Community Discord icon inside {ribbon_rect:?} must paint in accent.solid ({accent_solid:?})");
+        // 2. The ribbon has no Community Discord button in ZankaDocs (a fork): only the title bar's, shown here because
+        // the test turns the setting on.
+        assert!(
+            !h.query_all_by_role(Role::Button).any(|n| n.accesskit_node().label().is_some_and(|l| l.contains("Discord")) && n.rect() != title_bar_rect),
+            "{theme}: the ribbon shows no Discord button"
+        );
     }
 }
 

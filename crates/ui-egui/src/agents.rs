@@ -5,7 +5,7 @@
 //! (`connectAgents`); with the flag the ArtCraft Launcher's switch (Settings › AI agents › Let AI
 //! agents use Craft apps) decides instead. Turning either off stops the link, with no restart. The
 //! link, the switch and the Agents page are the framework's (`craft::automation::agents`,
-//! `craft::automation::ui::agents`); WordCraft supplies its consent without the flag, the folders
+//! `craft::automation::ui::agents`); ZankaDocs supplies its consent without the flag, the folders
 //! agent requests are confined to ([`Agents::roots`]) and the settings they come from
 //! ([`crate::prefs::Prefs::integrations`]), which only the person changes, in File › Options ›
 //! Agents.
@@ -35,10 +35,10 @@ use wordcraft_engine::file_access::AutomationRoots;
 use crate::prefs::Integrations;
 use crate::{WordApp, i18n};
 
-/// The id the ArtCraft Launcher's app list names WordCraft by (its catalog id).
+/// The id the ArtCraft Launcher's app list names ZankaDocs by (its catalog id).
 pub const LAUNCHER_APP_ID: &str = "wordcraft";
-/// WordCraft's name in its default agent folder, `Documents/ArtCraft/Agents/WordCraft`.
-pub const AGENT_APP_NAME: &str = "WordCraft";
+/// ZankaDocs's name in its default agent folder, `Documents/ArtCraft/Agents/ZankaDocs`.
+pub const AGENT_APP_NAME: &str = "ZankaDocs";
 /// The settings section and Options page the agent settings live in.
 pub const PAGE: &str = "integrations";
 
@@ -156,7 +156,7 @@ impl WordApp {
     }
 }
 
-/// File › Options › Agents: without the suite's `AI-MCP` flag, WordCraft's own consent first (Let
+/// File › Options › Agents: without the suite's `AI-MCP` flag, ZankaDocs's own consent first (Let
 /// AI agents use this window) with where the link stands, then the framework's Agents page over
 /// the agent settings. A change applies at once, as every other Options row does, and the agent
 /// link follows on the next frame. Only the person changes these settings: the page writes them
@@ -229,7 +229,7 @@ fn only_revoked(current: &Integrations, next: &Integrations) -> Integrations {
 fn consent_rows(on: &mut bool, ui: &mut egui::Ui, status: &AgentLinkStatus) {
     let saved = *on;
     Checkbox::new(Bind::bound(on)).label(Label::from(tl!("Let AI agents use this window"))).show(ui);
-    Text::new(tl!("AI apps on this computer connect through `wordcraft-cli mcp` given WordCraft's agent folders as its roots (Documents/ArtCraft/Agents/WordCraft, unless WordCraft's settings file names others), and open and save files only there."))
+    Text::new(tl!("AI apps on this computer connect through `wordcraft-cli mcp` given ZankaDocs's agent folders as its roots (Documents/ArtCraft/Agents/ZankaDocs, unless ZankaDocs's settings file names others), and open and save files only there."))
         .shade(Shade::Muted)
         .show(ui);
     if !saved {

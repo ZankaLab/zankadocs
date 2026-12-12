@@ -4,8 +4,13 @@ version.workspace = true
 edition.workspace = true
 license.workspace = true
 publish = false
-default-run = "wordcraft"
+default-run = "zankadocs"
 description = "WordCraft desktop app"
+
+# The crate keeps its upstream name for simple merges; the program is zankadocs.exe.
+[[bin]]
+name = "zankadocs"
+path = "src/main.rs"
 
 [lints]
 workspace = true

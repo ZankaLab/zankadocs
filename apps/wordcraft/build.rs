@@ -48,12 +48,12 @@ fn main() {
     }
     let mut res = winresource::WindowsResource::new();
     res.set_icon(build_channel::windows_icon_path(nightly))
-        .set("ProductName", if nightly { "WordCraft Nightly" } else { "WordCraft" })
-        .set("FileDescription", if nightly { "WordCraft Nightly word processor" } else { "WordCraft word processor" })
+        .set("ProductName", if nightly { "ZankaDocs Nightly" } else { "ZankaDocs" })
+        .set("FileDescription", if nightly { "ZankaDocs Nightly word processor" } else { "ZankaDocs word processor" })
         .set("CompanyName", "Learning Machines LLC")
-        .set("LegalCopyright", "Copyright (c) the WordCraft authors. MIT OR Apache-2.0.")
-        .set("OriginalFilename", "wordcraft.exe")
-        .set("InternalName", "wordcraft");
+        .set("LegalCopyright", "Copyright (c) the ZankaDocs authors. MIT OR Apache-2.0.")
+        .set("OriginalFilename", "zankadocs.exe")
+        .set("InternalName", "zankadocs");
     if nightly {
         // The Launcher verifies the PE ProductVersion against the exact feed identity, not FileVersion.
         res.set("ProductVersion", &built_version);

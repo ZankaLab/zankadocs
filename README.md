@@ -1,3 +1,13 @@
+# ZankaDocs
+
+**ZankaDocs** is part of **ZankaStudios** (Word-style). It is a fork of [WordCraft](https://github.com/storytold/wordcraft) by the ArtCraft Team (MIT OR Apache-2.0) with its own name, icon and branding; ZankaStudios is not affiliated with ArtCraft. See [NOTICE](NOTICE).
+
+Build: `cargo build --release -p wordcraft` (the program is `zankadocs.exe`). Upstream updates: `git fetch upstream && git merge upstream/main`.
+
+The upstream README follows.
+
+---
+
 <p align="center">
   <a href="https://getartcraft.com/">
     <picture>

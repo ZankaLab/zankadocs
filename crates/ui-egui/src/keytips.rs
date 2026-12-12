@@ -1,6 +1,6 @@
 //! Word-style keytips: Alt (or F10) shows letter badges over ribbon tabs, then over a tab's
 //! controls; numbered badges also reach the customized Quick Access Toolbar. The mechanism (phase
-//! machine, badges, claimed keys) is the framework's `Keytips`; this module gives it WordCraft's
+//! machine, badges, claimed keys) is the framework's `Keytips`; this module gives it ZankaDocs's
 //! tabs, controls, legacy sequences and regions.
 
 use std::collections::HashMap;
@@ -425,7 +425,7 @@ fn controls(tab: &str) -> Vec<Control> {
             c("Full Screen", "view.fullScreen"),
             c("Macros", "tools.macros"),
         ],
-        "Help" => vec![d("Help", "about"), c("Community Discord", "ui.discord"), d("Commands", "commands")],
+        "Help" => vec![d("Help", "about"), d("Commands", "commands")],
         "Table Design" => {
             vec![m("Shading", "table.shading"), m("Borders", "table.borders"), c("Border Painter", "table.borderPainter")]
         }
